@@ -4290,7 +4290,8 @@ plot.tile.age.year <- function(mod, type="selAA", do.tex = FALSE, do.png = FALSE
 #        ggplot2::scale_y_continuous(expand=c(0,0), breaks = function(x) unique(floor(pretty(seq(0, (max(x) + 1) * 1.1))))) +        
         ggplot2::theme_bw() + 
         ggplot2::facet_wrap(~Block, dir="v") +
-        viridis::scale_fill_viridis())
+        ggplot2::scale_fill_gradient2())
+        #viridis::scale_fill_viridis())
     if(do.tex | do.png) dev.off()
   }
 
@@ -4331,7 +4332,8 @@ plot.tile.age.year <- function(mod, type="selAA", do.tex = FALSE, do.png = FALSE
       ggplot2::theme_bw() + 
       ggplot2::facet_grid(Stock~Region, labeller = ggplot2::label_both) +
       ggplot2::ggtitle("MAA") + ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5)) +
-      viridis::scale_fill_viridis()
+      ggplot2::scale_fill_gradient2()
+      #viridis::scale_fill_viridis()
       if(mod$env$data$n_years_proj>0) plt  <- plt + ggplot2::geom_vline(xintercept = tail(years,1), linetype = 2)
       print(plt)
     if(do.tex | do.png) dev.off()
@@ -4369,7 +4371,8 @@ plot.tile.age.year <- function(mod, type="selAA", do.tex = FALSE, do.png = FALSE
         ggplot2::theme_bw() + 
         ggplot2::facet_grid(Stock~Region, labeller = ggplot2::label_both) +
         ggplot2::ggtitle("NAA deviations") + ggplot2::theme(plot.title = ggplot2::element_text(hjust = 0.5)) +
-        viridis::scale_fill_viridis()
+        ggplot2::scale_fill_gradient2()
+        #viridis::scale_fill_viridis()
       if(mod$env$data$n_years_proj>0) plt  <- plt + ggplot2::geom_vline(xintercept = tail(years,1), linetype = 2)
       print(plt)
     if(do.tex | do.png) dev.off()
